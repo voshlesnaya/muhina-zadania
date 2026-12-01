@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('lastname')->nullable();
             $table->string('middlename')->nullable();
-            $table->string('tel');
+            $table->string('tel')->nullable();
             $table->string('login')->nullable();
             $table->string('email')->unique();
             $table->string('role')->nullable();
@@ -25,7 +25,9 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
-
+        Schema::table('users', function(Blueprint $table){
+            $table->string('role')->nullable();
+        });
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
             $table->string('token');
@@ -46,7 +48,9 @@ return new class extends Migration
      * Reverse the migrations.
      */
     public function down(): void
-    {
+    {   Schema::table('users', function(Blueprint $table){
+            $table->dropColumn('role');
+        });
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');

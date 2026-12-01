@@ -8,7 +8,9 @@
 </head>
 <body>
     <div class="header">
-        <div class="logo">LOGOOO</div>
+        <div class="logo">
+            <x-application-logo></x-application-logo>
+        </div>
         <ul>
             <li><a href="{{ route('home') }}">Главная страница</a></li>
             <li><a href="{{ route('array') }}">Массивы</a></li>

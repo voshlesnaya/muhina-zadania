@@ -7,7 +7,7 @@
     <title>Document</title>
 </head>
 <body>
-
+@include('layouts.flash-messages')
 <h2>Редактирование заявления</h2>
 
 <form method="POST" action="{{ route('reports.update', $report->id) }}">

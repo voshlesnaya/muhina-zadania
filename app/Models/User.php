@@ -14,7 +14,20 @@ use Illuminate\Notifications\Notifiable;
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
-{
+{   const ADMIN_ROLE='admin';
+public function isAdmin(){
+    return $this->role === self::ADMIN_ROLE;
+} 
+
+    protected $fillable = [
+    'name',
+    'lastname',
+    'middlename',
+    'login',
+    'email',
+    'tel',
+    'password'
+];  
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
     

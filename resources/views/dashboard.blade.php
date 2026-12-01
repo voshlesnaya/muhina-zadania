@@ -9,13 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <!-- @foreach ($movies as $movie)
-                    <li>
-                        <strong>{{$movie->title}}</strong>  
-                        <span>{{$movie->genre}}</span>
-                        <small>{{$movie->time}}</small>
-                    </li>
-                    @endforeach -->
+                    {{ __("You're logged in!") }}
                 </div>
             </div>
         </div>
